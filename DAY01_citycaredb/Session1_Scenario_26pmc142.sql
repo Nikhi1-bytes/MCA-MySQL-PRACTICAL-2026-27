@@ -1,3 +1,14 @@
+/*
+--------------------------------------------------
+Course   : MySQL Practical
+Session  : Session1_Scenario
+Topic    : Database Creation
+Purpose  : scenario based
+Author   : Nikhil Pradeep
+Register : 26PMC142
+Date     : 04-12-2026
+--------------------------------------------------
+*/
 CREATE database citycare_db;
 USE citycare_db ;
 /*create department table*/
