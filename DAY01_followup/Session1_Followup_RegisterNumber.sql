@@ -25,7 +25,7 @@ VALUES
     'priya@gmail.com',
     19,
     '2026-06-15',
-    (SELECT department_id FROM department
+    (SELECT department_name FROM department
      WHERE department_name = 'Computer Applications')
 ),
 (
@@ -33,7 +33,7 @@ VALUES
     'rahul.nair@gmail.com',
     22,
     '2025-06-01',
-    (SELECT department_id FROM department
+    (SELECT department_name FROM department
      WHERE department_name = 'Commerce')
 ),
 (
@@ -41,7 +41,7 @@ VALUES
     'meera@gmail.com',
     20,
     '2026-07-10',
-    (SELECT department_id FROM department
+    (SELECT department_name FROM department
      WHERE department_name = 'Computer Applications')
 ),
 (
@@ -49,7 +49,7 @@ VALUES
     'amit@gmail.com',
     18,
     '2026-06-20',
-    (SELECT department_id FROM department
+    (SELECT department_name FROM department
      WHERE department_name = 'Science')
 );
 SELECT * FROM student;
