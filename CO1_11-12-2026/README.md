@@ -175,7 +175,7 @@ DESCRIBE student;
 
 _Add the screenshot showing the successful ALTER TABLE statement and DESCRIBE output here._
 
----
+![Q6 – Add a new phone column](screenshots/Q6_add_phone_column.webp
 
 ## Q7. Modify the `phone` column so that it becomes `VARCHAR(20)` and is placed immediately after `email`. Use `ALTER TABLE ... MODIFY COLUMN ... AFTER email;`. Verify the column order with `DESCRIBE student;`.
 
@@ -227,8 +227,7 @@ DESCRIBE student;
 - `DESCRIBE student` confirms that `mobile_number` exists and `phone` no longer appears.
 
 ### Screenshot
-
-_Add the screenshot showing the renamed column in DESCRIBE output here._
+![Q7 – Modify phone column and place it after email](screenshots/Q7_modify_phone_after_email.webp)
 
 ---
 
@@ -275,9 +274,7 @@ SELECT VERSION();
 ```
 
 ### Screenshot
-
-_Add the screenshot showing the CHECK constraint creation and the rejected age-65 insert._
-
+![Q9 – Add CHECK constraint and test age 65](screenshots/Q9_check_constraint_age_limit.webp)
 ---
 
 ## Q10. Add a `DEFAULT` value to the `building` column of the `department` table: `ALTER TABLE department ALTER COLUMN building SET DEFAULT 'Main Block';` Test it by inserting a department without specifying `building`.
