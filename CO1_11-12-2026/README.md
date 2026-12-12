@@ -1,14 +1,17 @@
-# MySQL Practical – Questions Q1 to Q15
+# MySQL Practical – Questions Q1 to Q21
 
 **Course:** MySQL Practical  
 **Database:** `college_db`  
 **Author:** Nikhil Pradeep  
 **Register No.:** 26PMC142  
 
-This README contains the complete practical questions from Q1 to Q15 in order:
+This README contains the complete practical questions from Q1 to Q21 in order:
 - **Q1–Q5:** Indexing
 - **Q6–Q12:** ALTER TABLE
 - **Q13–Q15:** TRUNCATE TABLE
+- **Q16–Q18:** DROP TABLE
+- **Q19–Q20:** Integrated Challenge
+- **Q21:** Written Answer
 
 ---
 
@@ -173,7 +176,7 @@ DESCRIBE student;
 
 ### Screenshot
 
-_Add the screenshot showing the successful ALTER TABLE statement and DESCRIBE output here._
+![Q6 – Add a new phone column](screenshots/Q6_add_phone_column.webp)
 
 ---
 
@@ -196,7 +199,7 @@ DESCRIBE student;
 
 ### Screenshot
 
-_Add the screenshot showing the modified datatype and column order here._
+![Q7 – Modify phone column and place it after email](screenshots/Q7_modify_phone_after_email.webp)
 
 ---
 
@@ -228,7 +231,7 @@ DESCRIBE student;
 
 ### Screenshot
 
-_Add the screenshot showing the renamed column in DESCRIBE output here._
+![Q8 – Rename phone to mobile_number](screenshots/Q8_rename_phone_to_mobile_number.webp)
 
 ---
 
@@ -276,7 +279,7 @@ SELECT VERSION();
 
 ### Screenshot
 
-_Add the screenshot showing the CHECK constraint creation and the rejected age-65 insert._
+![Q9 – Add CHECK constraint and test age 65](screenshots/Q9_check_constraint_age_limit.webp)
 
 ---
 
@@ -317,7 +320,7 @@ Then run the DEFAULT statement and test insert. Use a suitable datatype if your 
 
 ### Screenshot
 
-_Add the screenshot showing the DEFAULT statement and the inserted row with `Main Block`._
+![Q10 – Set DEFAULT building and test insert](screenshots/Q10_default_building.webp)
 
 ---
 
@@ -339,7 +342,7 @@ DESCRIBE student;
 
 ### Screenshot
 
-_Add the screenshot showing the successful DROP COLUMN statement and DESCRIBE output._
+![Q11 – Drop mobile_number column](screenshots/Q11_drop_mobile_number.webp)
 
 ---
 
@@ -368,7 +371,7 @@ SHOW TABLES;
 
 ### Screenshot
 
-_Add screenshots showing the table list after each rename operation._
+![Q12 – Rename course table to course_master](screenshots/Q12_rename_course_table.webp)
 
 ---
 
@@ -383,38 +386,6 @@ _Add screenshots showing the table list after each rename operation._
 | Q10 | `ALTER COLUMN ... SET DEFAULT` | Set a default column value |
 | Q11 | `DROP COLUMN` | Remove a column |
 | Q12 | `RENAME TO` | Rename a table |
-
-## Practical Screenshots (Q6–Q12)
-
-The screenshots below are mapped to the corresponding practical questions and stored in the `screenshots/` folder.
-
-### Q6 – Add a new phone column
-
-![Q6 – Add a new phone column](screenshots/Q6_add_phone_column.webp)
-
-### Q7 – Modify phone column and place it after email
-
-![Q7 – Modify phone column and place it after email](screenshots/Q7_modify_phone_after_email.webp)
-
-### Q8 – Rename phone to mobile_number
-
-![Q8 – Rename phone to mobile_number](screenshots/Q8_rename_phone_to_mobile_number.webp)
-
-### Q9 – Add CHECK constraint and test age 65
-
-![Q9 – Add CHECK constraint and test age 65](screenshots/Q9_check_constraint_age_limit.webp)
-
-### Q10 – Set DEFAULT building and test insert
-
-![Q10 – Set DEFAULT building and test insert](screenshots/Q10_default_building.webp)
-
-### Q11 – Drop mobile_number column
-
-![Q11 – Drop mobile_number column](screenshots/Q11_drop_mobile_number.webp)
-
-### Q12 – Rename course table to course_master
-
-![Q12 – Rename course table to course_master](screenshots/Q12_rename_course_table.webp)
 
 ---
 
@@ -522,3 +493,149 @@ This preserves the foreign-key relationship and avoids truncating the referenced
 #### Screenshot – Q15
 
 ![Q15 – TRUNCATE blocked by foreign key constraint, error 1701](screenshots/Q15_truncate_foreign_key_error.webp)
+
+
+---
+
+# Part D – DROP TABLE (Q16–Q18)
+
+## Q16. Create a temporary table named `temp_test`, insert one record, display it, and then drop the table. Verify that it no longer exists.
+
+### SQL Statements
+
+```sql
+USE college_db;
+CREATE TABLE temp_test (id INT PRIMARY KEY, note VARCHAR(50));
+INSERT INTO temp_test (id, note) VALUES (1, 'Testing DROP TABLE');
+SELECT * FROM temp_test;
+DROP TABLE temp_test;
+SHOW TABLES;
+```
+
+### Explanation
+
+- `CREATE TABLE` creates a temporary practical table named `temp_test`.
+- `INSERT` adds one test record.
+- `SELECT` displays the inserted record.
+- `DROP TABLE` removes the table and its data.
+- `SHOW TABLES` can be used to verify that `temp_test` no longer appears.
+
+### Screenshot
+
+![Q16 – Create temp_test, insert a record and display it](screenshots/Q16_create_test_insert_select.webp)
+
+---
+
+## Q17. Write the statement to drop `department_copy` only if it exists (`DROP TABLE IF EXISTS`). Why is `IF EXISTS` useful in lab scripts that may be re-run?
+
+### SQL Statements
+
+```sql
+DROP TABLE IF EXISTS department_copy;
+```
+
+### Explanation
+
+`IF EXISTS` checks whether the table is present before attempting to drop it. If the table does not exist, MySQL produces a warning instead of stopping the script with an unknown-table error. This makes scripts safer to run repeatedly.
+
+### Screenshot
+
+![Q17 – DROP TABLE IF EXISTS department_copy and output](screenshots/Q17_drop_table_if_exists.webp)
+
+---
+
+## Q18. What happens if you try to `DROP TABLE department` while `student` has a FOREIGN KEY referencing it? Explain the steps needed to drop it safely, but do not actually drop the `department` table.
+
+### Safe Test Statements
+
+```sql
+USE college_db;
+SHOW CREATE TABLE student;
+DROP TABLE department;
+```
+
+### Expected Result
+
+The `DROP TABLE department` statement should fail because the `student` table has a FOREIGN KEY referencing `department`. MySQL commonly reports Error 3730, indicating that the table cannot be dropped because it is referenced by a foreign key constraint.
+
+### Steps Required to Drop It Safely (Explanation Only – Do Not Execute)
+
+1. Check the foreign-key relationship using `SHOW CREATE TABLE student;`.
+2. Decide how to handle the student records that reference departments (for example, reassign or remove dependent records, according to the application requirements).
+3. Remove the foreign-key constraint from `student` using `ALTER TABLE student DROP FOREIGN KEY student_ibfk_1;`.
+4. Only after handling the dependent data and relationship, drop `department` if it is genuinely no longer required.
+
+**Important:** The last two operations are explanation only. Do not execute them for this practical because the question asks you not to drop the `department` table.
+
+---
+
+# Part E – Integrated Challenge (Q19–Q21)
+
+## Q19. Using `library_db`, write a single script that lists all tables, displays the structure of `book` and `member`, creates an index `idx_book_title` on `book(title)`, adds `publisher VARCHAR(80)` to `book`, renames `publisher` to `publisher_name`, and shows the final structure of `book`.
+
+### SQL Script
+
+```sql
+USE library_db;
+SHOW TABLES;
+DESCRIBE book;
+DESCRIBE member;
+CREATE INDEX idx_book_title ON book(title);
+ALTER TABLE book ADD COLUMN publisher VARCHAR(80);
+ALTER TABLE book RENAME COLUMN publisher TO publisher_name;
+DESCRIBE book;
+```
+
+### Explanation
+
+The script selects `library_db`, lists its tables, and displays the structures of `book` and `member`. It then creates an index on `book.title`, adds the `publisher` column, renames it to `publisher_name`, and displays the final `book` structure.
+
+**Note:** Run the script once on the original schema. If the index or column already exists from a previous run, MySQL will report a duplicate index or column error.
+
+### Screenshot
+
+![Q19 – Final structure of book showing publisher_name and the successful operations](screenshots/Q19_final_book_structure.webp)
+
+---
+
+## Q20. Write a script that safely resets the `book` table for a fresh test run without dropping the table structure: remove all rows, reset the auto-increment counter to 1, and confirm the row count is zero. Explain why `TRUNCATE` is preferable to `DELETE` here.
+
+### SQL Script
+
+```sql
+USE library_db;
+TRUNCATE TABLE book;
+SELECT COUNT(*) AS total_records FROM book;
+```
+
+### Expected Result
+
+| total_records |
+|---:|
+| 0 |
+
+### Explanation
+
+`TRUNCATE TABLE book` removes all rows while keeping the table structure and indexes. In MySQL, it also resets the `AUTO_INCREMENT` counter to its starting value (normally 1). It is preferable to `DELETE FROM book` for this task because `DELETE` normally does not reset the auto-increment counter, whereas `TRUNCATE` is designed to empty the entire table efficiently.
+
+**Important:** `TRUNCATE` does not support a `WHERE` clause and may be blocked if another table has a foreign key referencing `book`. In MySQL it is a DDL operation that causes an implicit commit and is not normally rollback-able.
+
+### Screenshot
+
+![Q20 – Truncate book and confirm total_records is zero](screenshots/Q20_truncate_book_zero_records.webp)
+
+---
+
+## Q21. Written Answer
+
+**Question:** A colleague says, "I always use `DROP TABLE` and recreate it whenever I need to change a column — it's faster than `ALTER TABLE`." Give two reasons why `ALTER TABLE` is generally the better choice in a production database, and one situation where dropping and recreating is acceptable.
+
+### Answer
+
+**1. Preserves existing data:** `ALTER TABLE` can modify a table's structure without deleting all its existing records. Dropping and recreating the table removes the stored data unless it has been backed up and restored.
+
+**2. Preserves database objects and relationships:** Using `ALTER TABLE` generally retains the table's existing identity, indexes, constraints, and foreign-key relationships unless the specific alteration changes them. Dropping the table can remove these objects and break dependencies, requiring them to be rebuilt.
+
+**When is DROP TABLE acceptable?** Dropping and recreating a table can be acceptable for a temporary testing table or a development table when its data and dependencies are disposable and no production process relies on it.
+
+**Conclusion:** In production, `ALTER TABLE` is generally the safer choice because it changes the table structure without unnecessarily removing the table and its data or dependencies.

@@ -1,3 +1,5 @@
+/*Part A – CREATE INDEX*/
+
 /* Q1. Create an index named idx_student_name on the student_name column of the student table. Then run SHOW INDEX FROM student; and identify the Key_name, Column_name, and Non_unique columns in the output.
 */
 USE college_db
@@ -57,6 +59,10 @@ SHOW INDEX FROM student;
 
 /*- PRIMARY KEY: Uniquely identifies each record and does not allow NULL values.
 - UNIQUE INDEX: Prevents duplicate non-NULL values but generally allows multiple NULL values.*/
+
+
+
+/*Part B – ALTER TABLE*/
 
 
 /*Q6. Add a new column phone VARCHAR(15)
@@ -120,5 +126,143 @@ VALUES (4,'CMA');
  
  ALTER TABLE course
  RENAME TO course_master;
+ 
+ 
+ 
+ -- Part C – TRUNCATE TABLE
+ 
+ /*Q13. Create a copy of the department table:
+*/
+CREATE TABLE department_copy AS SELECT * FROM department;
+show tables;
+INSERT into department_copy(department_name)
+VALUES ('ACCA');
+INSERT into department_copy(department_name)
+VALUES ('CA');
+TRUNCATE TABLE department_copy;
+SELECT * FROM department_copy;
+
+/*Q14. State two differences between TRUNCATE TABLE and DELETE FROM 
+(consider: speed, ability to use a WHERE clause, auto-increment reset, and rollback behaviour).*/
+/*TRUNCATE TABLE	 
+	Generally faster for removing all records. 
+	Does not support WHERE.	 
+	Removes all records.
+DELETE FROM
+	Can be slower when removing large numbers of records.
+    Supports WHERE.
+	Can remove selected records or all records*/
+    
+    
+    
+    /*Q15. What happens if you try to TRUNCATE a table referenced by a FOREIGN KEY from another table? 
+    Test with the department table (referenced by student) and record the exact error (expected: error 1701, 
+    "Cannot truncate a table referenced in a foreign key constraint"). Explain how you would work around it safely.*/
+    
+    TRUNCATE TABLE department;
+/* 	Error Code: 1701. 
+Cannot truncate a table referenced in a foreign key constraint (`college_db`.`student`, CONSTRAINT `student_ibfk_1`)
+*/
+
+
+
+
+
+
+-- Part D – DROP TABLE
+
+/* Q16. Create a temporary table temp_test (id INT PRIMARY KEY, note VARCHAR(50));.
+ Insert one row, then execute DROP TABLE temp_test;. Verify with SHOW TABLES; that it no longer exists*/
+ 
+ USE college_db;
+
+CREATE TABLE temp_test (
+    id INT PRIMARY KEY,
+    note VARCHAR(50)
+);
+
+INSERT INTO temp_test (id, note)
+VALUES (1, 'Testing DROP TABLE');
+SELECT * FROM temp_test;
+show tables;
+DROP TABLE temp_test;
+
+
+/*Q17. Write the statement to drop department_copy only if it exists 
+(DROP TABLE IF EXISTS). Why is IF EXISTS useful in lab scripts that may be re-run?*/
+DROP TABLE IF EXISTS department_copy;
+
+DROP TABLE IF EXISTS department_copy;
+
+CREATE TABLE department_copy (
+    department_id INT,
+    department_name VARCHAR(100)
+);
+
+
+/*Q18. Explain why DROP TABLE department; will fail while the student table still contains rows referencing 
+it via the foreign key. What must you do first? (Do not actually drop the department table — describe the steps only.)*/
+/*
+SHOW CREATE TABLE student;
+
+-- Try dropping the parent table (will generate Error 3730)
+DROP TABLE department;
+
+-- Remove foreign key constraint (explanation only)
+ALTER TABLE student DROP FOREIGN KEY student_ibfk_1;
+
+-- Drop department table (explanation only)
+DROP TABLE department;
+*/
+
+
+
+-- Part E – Integrated Challenge
+-- Q19. Using library_db, write a single script that:
+USE library_db;
+
+-- 1. List all tables
+SHOW TABLES;
+
+-- 2. Display the structure of book and member
+DESCRIBE book;
+DESCRIBE member;
+
+-- 3. Create an index on book title
+CREATE INDEX idx_book_title ON book(title);
+
+-- 4. Add publisher column
+ALTER TABLE book ADD COLUMN publisher VARCHAR(80);
+
+-- 5. Rename publisher to publisher_name
+ALTER TABLE book RENAME COLUMN publisher TO publisher_name;
+
+-- 6. Display final structure of book
+DESCRIBE book;
+
+/* Q20. Write a script that safely resets the book table for a 
+fresh test run without dropping the table structure: remove all rows,
+ reset the auto-increment counter to 1, and confirm the row count is zero. (Hint: TRUNCATE resets AUTO_INCREMENT automatically 
+ — explain why this is preferable to DELETE here*/
+ 
+ USE library_db;
+
+TRUNCATE TABLE book;
+
+SELECT COUNT(*) AS total_records FROM book;
+
+/*Q21. Written answer: A colleague says, "I always use DROP TABLE and recreate it whenever 
+I need to change a column — it's faster than ALTER TABLE." Give two reasons why ALTER TABLE is
+ generally the better choice in a production database, and one situation where dropping and recreating is acceptable.*/
+ 
+ /*ALTER TABLE is better because:
+1. It preserves existing table data while modifying the structure.
+2. It helps preserve existing indexes, constraints, and relationships.
+When is DROP TABLE acceptable?
+
+When removing a temporary testing table or a development table whose existing data is no longer required.*/
+
+
+
 
 
