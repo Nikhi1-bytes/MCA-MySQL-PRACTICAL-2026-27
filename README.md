@@ -17,6 +17,7 @@ This repository documents my daily learning and practical exercises in MySQL.
 |---|---|---|
 | Day 01 | MySQL Basics and Constraints | completed |
 | Day 01 |ALTER,DELETE,UPDATE,GROUPBY,ORDERBY| completed |
+| Day 01 |session1 scenario citycaredb| completed |
 | Day 02 | DML Commands | Pending |
 | Day 03 | SELECT Queries | Pending |
 | Day 04 | Operators | Pending |
